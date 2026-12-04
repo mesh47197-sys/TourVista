@@ -12,4 +12,25 @@
 <label>Additional details<textarea name="message" rows="5" maxlength="2000" placeholder="Tell us about your budget, interests or any special requests..."></textarea></label>
 <label class="consent"><input type="checkbox" name="consent" value="yes" required> I agree that TOURVISTA may use these details to respond to my enquiry.</label>
 <button class="btn btn-primary" type="submit">Submit booking enquiry</button><p class="form-footnote">Your enquiry is saved on the local XAMPP server. Do not enter payment card details or passwords.</p>
-</form></section></main><footer class="footer"><div class="container footer-inner"><a class="logo" href="index.html">TOUR<span>VISTA</span></a><p>Explore More, Experience More.</p><small>© 2026 TOURVISTA. All rights reserved.</small></div></footer></body></html>
+</form></section></main><footer class="footer"><div class="container footer-inner"><a class="logo" href="index.html">TOUR<span>VISTA</span></a><p>Explore More, Experience More.</p><small>© 2026 TOURVISTA. All rights reserved.</small></div></footer><script>
+function sendBooking(e){
+  e.preventDefault();
+  var form = document.getElementById('bookingForm');
+  var data = new FormData(form);
+  var name = data.get('name') || data.get('fullName') || "Customer";
+  var phone = data.get('phone') || data.get('telephone') || "";
+  var msg = "";
+  data.forEach(function(value, key){ msg += key + ": " + value + " | "; });
+
+  // Save for Admin
+  var bookings = JSON.parse(localStorage.getItem('tv_bookings')||'[]');
+  bookings.push({name: name, phone: phone, details: msg, date: new Date().toLocaleString()});
+  localStorage.setItem('tv_bookings', JSON.stringify(bookings));
+
+  alert(" Thank you " + name + "! Your enquiry is received. We will call you on " + phone);
+  var text = encodeURIComponent("New TOURVISTA Enquiry: " + msg);
+  window.open("https://wa.me/+254703259083?text=" + text, "_blank");
+  form.reset();
+  return false;
+}
+</script></body></html>
