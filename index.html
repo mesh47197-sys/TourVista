@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+use<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -31,5 +31,16 @@
 <section class="cta-section"><div class="container"><h2>Ready to make your next trip happen?</h2><p>Tell us where you want to go and we'll receive your travel enquiry.</p><a class="btn btn-light" href="booking.html">Start a booking enquiry</a></div></section>
 </main>
 <footer class="footer"><div class="container footer-inner"><a class="logo" href="index.html">TOUR<span>VISTA</span></a><p>Explore More, Experience More.</p><div class="footer-links"><a href="destinations.html">Destinations</a><a href="packages.html">Packages</a><a href="booking.html">Bookings</a><a href="contact.html">Contact</a></div><small>© 2026 TOURVISTA. All rights reserved.</small></div></footer>
-<script>document.querySelector('.menu-toogle').addEventListener('click',(){document.querySelector('.nav-menu).classList.toggle('open')});</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const btn = document.querySelector('.menu-toggle');
+  const menu = document.querySelector('.nav-menu');
+  btn.addEventListener('click', () => {
+    const isOpen = menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    btn.textContent = isOpen ? '✕' : '☰';
+  });
+});
+</script>
+</body>{document.querySelector('.nav-menu).classList.toggle('open')});</script>
 </body></html>
