@@ -8,7 +8,7 @@
 <div id="loginBox" class="box">
 <h3>Admin Login</h3>
 <input type="password" id="pass" placeholder="Enter Admin Password">
-<button onclick="login()">Login</button>
+<button onclick="dologin()">Login</button>
 <p style="font-size:12px;color:#888">Default password: TourVista2026</p>
 </div>
 
@@ -40,7 +40,7 @@
 
 <script>
 const ADMIN_PASS="TourVista2026";
-function login(){ if(document.getElementById('pass').value===ADMIN_PASS){ localStorage.setItem('tv_admin','1'); showAdmin(); } else alert('Wrong password'); }
+function dologin(){ if(document.getElementById('pass').value===ADMIN_PASS){ localStorage.setItem('tv_admin','1'); showAdmin(); } else alert('Wrong password'); }
 function logout(){ localStorage.removeItem('tv_admin'); location.reload(); }
 function showAdmin(){ document.getElementById('loginBox').style.display='none'; document.getElementById('adminBox').style.display='block'; loadBookings(); loadPackages(); }
 if(localStorage.getItem('tv_admin')==='1') showAdmin();
