@@ -1,1 +1,48 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TourVista Admin</title>
+<style>body{font-family:Arial;margin:0;background:#f4f4f4}header{background:#0a3d62;color:#fff;padding:15px;text-align:center}.box{background:#fff;margin:15px;padding:15px;border-radius:10px}input,select,textarea{width:100%;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box}button{background:#0a3d62;color:#fff;border:0;padding:12px;border-radius:8px;width:100%;font-weight:700}button.green{background:#16a34a}button.red{background:#dc2626}.card{border:1px solid #eee;padding:10px;border-radius:8px;margin:8px 0}.flex{display:flex;gap:8px}.flex button{flex:1}.tab{display:inline-block;padding:10px 15px;background:#ddd;border-radius:20px;margin:5px;cursor:pointer}.tab.on{background:#0a3d62;color:#fff}</style>
+</head><body>
+<header><h2>🌍 TourVista Admin</h2><p>Manage Bookings & Packages</p></header>
 
+<div id="loginBox" class="box">
+<h3>Admin Login</h3>
+<input type="password" id="pass" placeholder="Enter Admin Password">
+<button onclick="login()">Login</button>
+<p style="font-size:12px;color:#888">Default password: TourVista2026</p>
+</div>
+
+<div id="adminBox" style="display:none">
+<div class="box">
+<span class="tab on" id="tabB" onclick="showTab('bookings')">📋 Bookings (<span id="countB">0</span>)</span>
+<span class="tab" id="tabP" onclick="showTab('packages')">💼 Packages</span>
+<button class="red" onclick="logout()" style="margin-top:10px">Logout</button>
+</div>
+
+<div id="bookingsBox" class="box">
+<h3>Customer Bookings</h3>
+<div id="bookingList"></div>
+<button onclick="clearBookings()" style="background:#888">Clear All Bookings</button>
+</div>
+
+<div id="packagesBox" class="box" style="display:none">
+<h3>Packages & Prices</h3>
+<div id="packageList"></div>
+<h4>Add / Edit Package</h4>
+<input id="pName" placeholder="Package Name - e.g. Maasai Mara Safari">
+<input id="pPrice" placeholder="Price - e.g. $450">
+<input id="pDays" placeholder="Days - e.g. 3 Days">
+<textarea id="pDesc" placeholder="Description"></textarea>
+<input type="hidden" id="editIndex" value="-1">
+<button class="green" onclick="savePackage()">Save Package</button>
+</div>
+</div>
+
+<script>
+const ADMIN_PASS="TourVista2026";
+function login(){ if(document.getElementById('pass').value===ADMIN_PASS){ localStorage.setItem('tv_admin','1'); showAdmin(); } else alert('Wrong password'); }
+function logout(){ localStorage.removeItem('tv_admin'); location.reload(); }
+function showAdmin(){ document.getElementById('loginBox').style.display='none'; document.getElementById('adminBox').style.display='block'; loadBookings(); loadPackages(); }
+if(localStorage.getItem('tv_admin')==='1') showAdmin();
+function showTab(t){ document.getElementById('bookingsBox').style.display = t==='bookings'?'block':'none'; document.getElementById('packagesBox').style.display = t==='packages'?'block':'none'; document.getElementById('tabB').className='tab'+(t==='bookings'?' on':''); document.getElementById('tabP').className='tab'+(t==='packages'?' on:''); }
+function getBookings(){ return JSON.parse(localStorage.getItem('tv_book
