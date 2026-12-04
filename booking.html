@@ -11,7 +11,7 @@
 <div class="form-row"><label>Preferred travel date<input type="date" name="travel_date" id="travel-date"></label><label>Number of travellers<input type="number" name="travellers" min="1" max="50" value="1" required></label></div>
 <label>Additional details<textarea name="message" rows="5" maxlength="2000" placeholder="Tell us about your budget, interests or any special requests..."></textarea></label>
 <label class="consent"><input type="checkbox" name="consent" value="yes" required> I agree that TOURVISTA may use these details to respond to my enquiry.</label>
-<button class="btn btn-primary" type="submit">Submit booking enquiry</button><p class="form-footnote">Your enquiry is saved on the local XAMPP server. Do not enter payment card details or passwords.</p>
+<button class="btn btn-primary" type="submit">Submit booking enquiry</button><p class="form-footnote">Your enquiry will be sent to TOURVISTA on  . Do not enter payment card details or passwords.</p>
 </form></section></main><footer class="footer"><div class="container footer-inner"><a class="logo" href="index.html">TOUR<span>VISTA</span></a><p>Explore More, Experience More.</p><small>© 2026 TOURVISTA. All rights reserved.</small></div></footer><script>
 function sendBooking(e){
   e.preventDefault();
@@ -29,7 +29,7 @@ function sendBooking(e){
 
   alert(" Thank you " + name + "! Your enquiry is received. We will call you on " + phone);
   var text = encodeURIComponent("New TOURVISTA Enquiry: " + msg);
-  window.open("https://wa.me/+254703259083?text=" + text, "_blank");
+  window.open("https://wa.me/254787075175?text=" + text, "_blank");
   form.reset();
   return false;
 }
