@@ -2,7 +2,7 @@
 <header class="site-header"><nav class="navbar container" aria-label="Main navigation"><a class="logo" href="index.html">TOUR<span>VISTA</span></a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><div class="nav-menu"><a href="index.html">Home</a><a href="destinations.html">Destinations</a><a href="packages.html">Packages</a><a href="about.html">About Us</a><a href="contact.html">Contact</a><a class="nav-cta active-cta" href="booking.html">Book Now</a></div></nav></header>
 <main><section class="page-hero booking-hero"><div class="container"><span class="eyebrow">LET'S PLAN YOUR TRIP</span><h1>Booking enquiry</h1><p>Share your travel preferences. This form sends an enquiry, not an instant confirmed reservation.</p></div></section>
 <section class="section container form-section"><div class="form-intro"><span class="eyebrow dark">START YOUR JOURNEY</span><h2>Tell us about your trip</h2><p>Complete the form and TOURVISTA will receive your enquiry on this local demo website.</p><div class="contact-note"><strong>Before you submit</strong><p>Please provide a valid email or phone number so the team can respond.</p></div></div>
-<form class="site-form" action="submit-enquiry.php" method="POST">
+<form class="site-form" id="bookingForm" onsubmit="return sendBooking(event)">
 <label>Full name<input name="name" required maxlength="100" autocomplete="name" placeholder="Your full name"></label>
 <label>Email address<input type="email" name="email" required maxlength="150" autocomplete="email" placeholder="you@example.com"></label>
 <label>Phone number<input name="phone" required maxlength="40" autocomplete="tel" placeholder="+254..."></label>
